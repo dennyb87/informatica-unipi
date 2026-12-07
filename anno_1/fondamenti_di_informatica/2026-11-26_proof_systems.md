@@ -61,7 +61,7 @@ flowchart LR
 
 ---
 
-## Correttezza e completezza
+## Correttezza e completezza di un proof system
 
 Per collegare il piano **sintattico** (dimostrabilita' $\vdash_{\mathcal{R}}$, basata su regole meccaniche) con il piano **semantico** (conseguenza logica $\models$, basata sul significato e sui modelli), si definiscono due proprieta' fondamentali di un proof system:
 
