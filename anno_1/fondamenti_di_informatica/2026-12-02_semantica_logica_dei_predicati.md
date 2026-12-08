@@ -77,11 +77,11 @@ $$r[x \mapsto d](y) = \begin{cases} d & \text{se } y = x \\ r(y) & \text{altrime
 
 ## Semantica dei termini
 
-I termini rappresentano oggetti del dominio. Dati $\mathcal{I} = (\mathcal{D}, \alpha)$ e un assegnamento $r$, il valore di un termine $t$, indicato con $[\![t]\!]_{\mathcal{I}}^r \in \mathcal{D}$, e' definito per induzione strutturale:
+I termini rappresentano oggetti del dominio. Dati $\mathcal{I} = (\mathcal{D}, \alpha)$ e un assegnamento $r$, il valore di un termine $t$, indicato con $[[t]]_{\mathcal{I}}^r \in \mathcal{D}$, e' definito per induzione strutturale:
 
-1. **Variabile**: $[\![x]\!]_{\mathcal{I}}^r = r(x)$ per $x \in \mathcal{V}$.
-2. **Costante**: $[\![c]\!]_{\mathcal{I}}^r = \alpha_{\mathcal{C}}(c)$ per $c \in \mathcal{C}$.
-3. **Applicazione di funzione**: $[\![f(t_1, \dots, t_n)]\!]_{\mathcal{I}}^r = \alpha_{\mathcal{F}}(f)([\![t_1]\!]_{\mathcal{I}}^r, \dots, [\![t_n]\!]_{\mathcal{I}}^r)$.
+1. **Variabile**: $[[x]]_{\mathcal{I}}^r = r(x)$ per $x \in \mathcal{V}$.
+2. **Costante**: $[[c]]_{\mathcal{I}}^r = \alpha_{\mathcal{C}}(c)$ per $c \in \mathcal{C}$.
+3. **Applicazione di funzione**: $[[f(t_1, \dots, t_n)]]_{\mathcal{I}}^r = \alpha_{\mathcal{F}}(f)([[t_1]]_{\mathcal{I}}^r, \dots, [[t_n]]_{\mathcal{I}}^r)$.
 
 ### Esempio di valutazione di un termine
 
@@ -89,8 +89,8 @@ Nell'interpretazione standard dei naturali $\mathcal{I}_{\mathbb{N}}$, con $r(x)
 
 $$
 \begin{aligned}
-[\![succ((y \times 4) / 5)]\!]_{\mathcal{I}_{\mathbb{N}}}^r &= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)([\![(y \times 4) / 5]\!]_{\mathcal{I}_{\mathbb{N}}}^r) \\
-&= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)(([\![y]\!]_{\mathcal{I}_{\mathbb{N}}}^r \times [\![4]\!]_{\mathcal{I}_{\mathbb{N}}}^r) / [\![5]\!]_{\mathcal{I}_{\mathbb{N}}}^r) \\
+[[succ((y \times 4) / 5)]]_{\mathcal{I}_{\mathbb{N}}}^r &= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)([[(y \times 4) / 5]]_{\mathcal{I}_{\mathbb{N}}}^r) \\
+&= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)(([[y]]_{\mathcal{I}_{\mathbb{N}}}^r \times [[4]]_{\mathcal{I}_{\mathbb{N}}}^r) / [[5]]_{\mathcal{I}_{\mathbb{N}}}^r) \\
 &= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)((3 \times 4) / 5) \\
 &= \alpha_{\mathcal{F}}^{\mathbb{N}}(succ)(2) = 2 + 1 = 3
 \end{aligned}
@@ -98,27 +98,29 @@ $$
 
 ## Semantica delle formule
 
-Le formule rappresentano affermazioni che possono essere vere ($t$) o false ($f$). Dati $\mathcal{I} = (\mathcal{D}, \alpha)$ e $r$, il valore di verita' $[\![P]\!]_{\mathcal{I}}^r \in \{t, f\}$ e' definito induttivamente:
+Le formule rappresentano affermazioni che possono essere vere ($t$) o false ($f$). Dati $\mathcal{I} = (\mathcal{D}, \alpha)$ e $r$, il valore di verita' $[[P]]_{\mathcal{I}}^r \in \{t, f\}$ e' definito induttivamente:
 
-1. **Costanti logiche**: $[\![T]\!]_{\mathcal{I}}^r = t$ e $[\![F]\!]_{\mathcal{I}}^r = f$.
-2. **Predicato 0-ario**: $[\![A]\!]_{\mathcal{I}}^r = \alpha_{\mathcal{P}_0}(A)$ per $A \in \mathcal{P}_0$.
-3. **Predicato $n$-ario**: per $A \in \mathcal{P}_n$ ($n > 0$):
-   $$[\![A(t_1, \dots, t_n)]\!]_{\mathcal{I}}^r = \begin{cases} t & \text{se } ([\![t_1]\!]_{\mathcal{I}}^r, \dots, [\![t_n]\!]_{\mathcal{I}}^r) \in \alpha_{\mathcal{P}_n}(A) \\ f & \text{altrimenti} \end{cases}$$
-4. **Parentesi**: $[\![(P)]\!]_{\mathcal{I}}^r = [\![P]\!]_{\mathcal{I}}^r$.
-5. **Negazione**: $[\![\neg P]\!]_{\mathcal{I}}^r = \neg [\![P]\!]_{\mathcal{I}}^r$.
-6. **Connettivi binari**: $[\![P \text{ op } Q]\!]_{\mathcal{I}}^r = [\![P]\!]_{\mathcal{I}}^r \text{ op } [\![Q]\!]_{\mathcal{I}}^r$ per $\text{op} \in \{\wedge, \vee, \Rightarrow, \Leftrightarrow\}$.
-7. **Quantificatore universale**: $[\![(\forall x. P)]\!]_{\mathcal{I}}^r = t$ se e solo se $[\![P]\!]_{\mathcal{I}}^{r[x \mapsto d]} = t$ **per ogni** $d \in \mathcal{D}$.
-8. **Quantificatore esistenziale**: $[\![(\exists x. P)]\!]_{\mathcal{I}}^r = t$ se e solo se $[\![P]\!]_{\mathcal{I}}^{r[x \mapsto d]} = t$ **per almeno un** $d \in \mathcal{D}$.
+1. **Costanti logiche**:  
+    $[[T]]_{\mathcal{I}}^r = t$  
+    $[[F]]_{\mathcal{I}}^r = f$  
+2. **Predicato 0-ario**: $[[A]]_{\mathcal{I}}^r = \alpha_{\mathcal{P}_0}(A)$ per $A \in \mathcal{P}_0$
+3. **Predicato $n$-ario**: per $A \in \mathcal{P}_n$ ($n > 0$):  
+   $$[[A(t_1, \dots, t_n)]]_{\mathcal{I}}^r = \begin{cases} t & \text{se } ([[t_1]]_{\mathcal{I}}^r, \dots, [[t_n]]_{\mathcal{I}}^r) \in \alpha_{\mathcal{P}_n}(A) \\ f & \text{altrimenti} \end{cases}$$  
+4. **Parentesi**: $[[(P)]]_{\mathcal{I}}^r = [[P]]_{\mathcal{I}}^r$.
+5. **Negazione**: $[[\neg P]]_{\mathcal{I}}^r = \neg [[P]]_{\mathcal{I}}^r$.
+6. **Connettivi binari**: $[[P \text{ op } Q]]_{\mathcal{I}}^r = [[P]]_{\mathcal{I}}^r \text{ op } [[Q]]_{\mathcal{I}}^r$ per $\text{op} \in \{\wedge, \vee, \Rightarrow, \Leftrightarrow\}$.
+7. **Quantificatore universale**: $[[(\forall x. P)]]_{\mathcal{I}}^r = t$ se e solo se $[[P]]_{\mathcal{I}}^{r[x \mapsto d]} = t$ **per ogni** $d \in \mathcal{D}$.
+8. **Quantificatore esistenziale**: $[[(\exists x. P)]]_{\mathcal{I}}^r = t$ se e solo se $[[P]]_{\mathcal{I}}^{r[x \mapsto d]} = t$ **per almeno un** $d \in \mathcal{D}$.
 
 ### Esempi di valutazione di formule
 
 Se una formula e' chiusa, il risultato non dipende dall'assegnamento iniziale (si usa l'assegnamento vuoto $\emptyset$):
 
 * **Formula senza quantificatori**:
-  $$[\![pari(2) \Rightarrow primo(2)]\!]_{\mathcal{I}_{\mathbb{N}}}^{\emptyset} = (2 \in \alpha_{\mathcal{P}}^{\mathbb{N}}(pari)) \Rightarrow (2 \in \alpha_{\mathcal{P}}^{\mathbb{N}}(primo)) = t \Rightarrow t = t$$
+  $$[[pari(2) \Rightarrow primo(2)]]_{\mathcal{I}_{\mathbb{N}}}^{\emptyset} = (2 \in \alpha_{\mathcal{P}}^{\mathbb{N}}(pari)) \Rightarrow (2 \in \alpha_{\mathcal{P}}^{\mathbb{N}}(primo)) = t \Rightarrow t = t$$
 
 * **Formula quantificata**:
-  $$[\![(\forall x. (x \le 1))]\!]_{\mathcal{I}_{\mathbb{N}}}^{\emptyset} = t \iff [\![x \le 1]\!]_{\mathcal{I}_{\mathbb{N}}}^{[x \mapsto d]} = t \text{ per ogni } d \in \mathbb{N}$$
+  $$[[(\forall x. (x \le 1))]]_{\mathcal{I}_{\mathbb{N}}}^{\emptyset} = t \iff [[x \le 1]]_{\mathcal{I}_{\mathbb{N}}}^{[x \mapsto d]} = t \text{ per ogni } d \in \mathbb{N}$$
   Poiche' $d \le 1$ non vale per ogni naturale (ad esempio e' falso per $d = 2$), la formula ha valore $f$.
 
 ### Valutazione di formule quantificate sui naturali
