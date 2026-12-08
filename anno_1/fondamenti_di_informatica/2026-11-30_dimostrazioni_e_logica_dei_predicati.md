@@ -122,8 +122,8 @@ Un alfabeto del primo ordine e' una quadrupla $\mathcal{A} = (\mathcal{C}, \math
 
 **Esempio (Alfabeto dei naturali $\mathcal{A}_\mathbb{N}$):**
 * Costanti: $\mathcal{C}_\mathbb{N} = \{0, 1, 2, \dots\}$ (simboli sintattici che corrispondono ai numeri).
-* Funzioni: $\mathcal{F}_\mathbb{N} = \{succ(\_), \_+\_, \_\times\_, \dots\}$.
-* Predicati: $\mathcal{P}_\mathbb{N} = \{\_=\_, \_\le\_, \_>\_, primo(\_), pari(\_), \dots\}$.
+* Funzioni: $\mathcal{F}_\mathbb{N} = \{succ(\cdot), +, \times, \dots\}$.
+* Predicati: $\mathcal{P}_\mathbb{N} = \{=, \le,\gt, primo(\cdot), pari(\cdot), \dots\}$.
 * Variabili: $\mathcal{V}_\mathbb{N} = \{x, y, n, m, \dots\}$.
 
 ### Sintassi della logica dei predicati
