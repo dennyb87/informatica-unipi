@@ -106,8 +106,10 @@ flowchart LR
 
 Le variabili ($x, y, z, \dots$) rappresentano generici elementi del dominio di riferimento. I quantificatori permettono di esprimere proprieta' su tali elementi:
 
-* **Quantificazione universale ($\forall x . P$):** si legge *"per ogni $x$ vale $P$"*. Esprime che la proprieta' $P$ e' vera per tutti gli elementi del dominio (es. *"Tutti gli uomini sono mortali"*: $\forall x . mortale(x)$).
-* **Quantificazione esistenziale ($\exists x . P$):** si legge *"esiste almeno un $x$ tale che $P$ vale"*. Esprime che c'e' almeno un elemento nel dominio che soddisfa $P$ (es. *"Qualcuno e' piu' alto di suo padre"*: $\exists z . altezza(z) > altezza(padre(z))$).
+* **Quantificazione universale ($\forall x . P$):** 
+  > si legge "per ogni $x$ vale $P$". Esprime che la proprieta' $P$ e' vera per tutti gli elementi del dominio, eg. "Tutti gli uomini sono mortali": $\forall x . mortale(x)$.
+* **Quantificazione esistenziale ($\exists x . P$):**
+  > si legge "esiste almeno un $x$ tale che $P$ vale". Esprime che c'e' almeno un elemento nel dominio che soddisfa $P$, eg. "Qualcuno e' piu' alto di suo padre": $\exists z . altezza(z) > altezza(padre(z))$
 
 ### Alfabeto del primo ordine
 
