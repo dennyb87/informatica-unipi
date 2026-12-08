@@ -116,8 +116,8 @@ Le variabili ($x, y, z, \dots$) rappresentano generici elementi del dominio di r
 Un alfabeto del primo ordine e' una quadrupla $\mathcal{A} = (\mathcal{C}, \mathcal{F}, \mathcal{P}, \mathcal{V})$ dove:
 
 1. $\mathcal{C}$ e' l'insieme dei **simboli di costante** (rappresentano elementi specifici, entita' sintattiche che l'interpretazione assocera' a elementi del dominio).
-2. $\mathcal{F} = \lbrace\mathcal{F}_n\rbrace_{n \in \mathbb{N}^+}$ e' una famiglia di insiemi di **simboli di funzione** di arieta' $n \ge 1$ (prendono $n$ argomenti e restituiscono un elemento del dominio).
-3. $\mathcal{P} = \lbrace\mathcal{P}_n\rbrace_{n \in \mathbb{N}}$ e' una famiglia di insiemi di **simboli di predicato** di arieta' $n \ge 0$ (prendono $n$ argomenti e restituiscono un valore di verita' in $Bool$).
+2. $\mathcal{F} = \lbrace \mathcal{F}_n \rbrace _{n \in \mathbb{N}^+}$ e' una famiglia di insiemi di **simboli di funzione** di arieta' $n \ge 1$ (prendono $n$ argomenti e restituiscono un elemento del dominio).
+3. $\mathcal{P} = \lbrace \mathcal{P}_n \rbrace _{n \in \mathbb{N}}$ e' una famiglia di insiemi di **simboli di predicato** di arieta' $n \ge 0$ (prendono $n$ argomenti e restituiscono un valore di verita' in $Bool$).
 4. $\mathcal{V}$ e' l'insieme delle **variabili**.
 
 **Esempio (Alfabeto dei naturali $\mathcal{A}_\mathbb{N}$):**
