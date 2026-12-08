@@ -37,7 +37,7 @@ Questa formula **non** e' una tautologia. Basta trovare un'interpretazione (un c
 
 ## Proof system per il calcolo proposizionale
 
-Un sistema di dimostrazioni $\mathcal{S}_\leftrightarrow$ sull'insieme delle equivalenze proposizionali $Prop_\leftrightarrow = \{P \Leftrightarrow Q \mid P, Q \in Prop\}$ e' definito da un insieme di assiomi (le leggi logiche note) e da due regole di inferenza proprie:
+Un sistema di dimostrazioni $\mathcal{S}_{\leftrightarrow}$ sull'insieme delle equivalenze proposizionali $Prop_\leftrightarrow = \{P \Leftrightarrow Q \mid P, Q \in Prop\}$ e' definito da un insieme di assiomi (le leggi logiche note) e da due regole di inferenza proprie:
 
 * **Principio di sostituzione [PDS]:** permette di sostituire una sottoformula $Q$ con una formula equivalente $R$ all'interno di una formula piu' grande $P$.  
   $$\frac{Q \Leftrightarrow R}{P \Leftrightarrow P[^R/_Q]} \text{ [PDS]}$$  
