@@ -121,10 +121,10 @@ Un alfabeto del primo ordine e' una quadrupla $\mathcal{A} = (\mathcal{C}, \math
 4. $\mathcal{V}$ e' l'insieme delle **variabili**.
 
 **Esempio (Alfabeto dei naturali $\mathcal{A}_\mathbb{N}$):**
-* Costanti: $\mathcal{C}_\mathbb{N} = \{0, 1, 2, \dots\}$ (simboli sintattici che corrispondono ai numeri).
-* Funzioni: $\mathcal{F}_\mathbb{N} = \{succ(\cdot), +, \times, \dots\}$.
-* Predicati: $\mathcal{P}_\mathbb{N} = \{=, \le,\gt, primo(\cdot), pari(\cdot), \dots\}$.
-* Variabili: $\mathcal{V}_\mathbb{N} = \{x, y, n, m, \dots\}$.
+* Costanti: $\mathcal{C}_\mathbb{N} = \lbrace 0, 1, 2, \dots\rbrace$ (simboli sintattici che corrispondono ai numeri).
+* Funzioni: $\mathcal{F}_\mathbb{N} = \lbrace succ(\cdot), +, \times, \dots\rbrace$.
+* Predicati: $\mathcal{P}_\mathbb{N} = \lbrace =, \le,\gt, primo(\cdot), pari(\cdot), \dots\rbrace$.
+* Variabili: $\mathcal{V}_\mathbb{N} = \lbrace x, y, n, m, \dots\rbrace$.
 
 ### Sintassi della logica dei predicati
 
