@@ -37,7 +37,7 @@ Questa formula **non** e' una tautologia. Basta trovare un'interpretazione (un c
 
 ## Proof system per il calcolo proposizionale
 
-Un sistema di dimostrazioni $\mathcal{S}_\Leftrightarrow$ sull'insieme delle equivalenze proposizionali $Prop_\Leftrightarrow = \{P \Leftrightarrow Q \mid P, Q \in Prop\}$ e' definito da un insieme di assiomi (le leggi logiche note) e da due regole di inferenza proprie:
+Un sistema di dimostrazioni $\mathcal{S}_{\Leftrightarrow}$ sull'insieme delle equivalenze proposizionali $Prop_{\Leftrightarrow} = \{P \Leftrightarrow Q \mid P, Q \in Prop\}$ e' definito da un insieme di assiomi (le leggi logiche note) e da due regole di inferenza proprie:
 
 * **Principio di sostituzione [PDS]:** permette di sostituire una sottoformula $Q$ con una formula equivalente $R$ all'interno di una formula piu' grande $P$.  
   $$\frac{Q \Leftrightarrow R}{P \Leftrightarrow P[^R/_Q]} \text{ [PDS]}$$  
@@ -45,15 +45,15 @@ Un sistema di dimostrazioni $\mathcal{S}_\Leftrightarrow$ sull'insieme delle equ
 * **Transitivita' [TR]:** permette di concatenare due equivalenze.  
   $$\frac{P \Leftrightarrow Q \quad Q \Leftrightarrow R}{P \Leftrightarrow R} \text{ [TR]}$$  
 
-### Correttezza di $\mathcal{S}_\Leftrightarrow$
+### Correttezza di $\mathcal{S}_{\Leftrightarrow}$
 
-Il sistema $\mathcal{S}_\Leftrightarrow$ e' **corretto**: per ogni insieme di premesse $\Gamma \subseteq Prop_\Leftrightarrow$ e per ogni formula $P \Leftrightarrow Q \in Prop_\Leftrightarrow$, se esiste una dimostrazione sintattica ($\Gamma \vdash_{\mathcal{S}_\Leftrightarrow} P \Leftrightarrow Q$), allora vale anche la conseguenza semantica ($\Gamma \models P \Leftrightarrow Q$).
+Il sistema $\mathcal{S}_{\Leftrightarrow}$ e' **corretto**: per ogni insieme di premesse $\Gamma \subseteq Prop_{\Leftrightarrow}$ e per ogni formula $P \Leftrightarrow Q \in Prop_{\Leftrightarrow}$, se esiste una dimostrazione sintattica ($\Gamma \vdash_{\mathcal{S}_{\Leftrightarrow}} P \Leftrightarrow Q$), allora vale anche la conseguenza semantica ($\Gamma \models P \Leftrightarrow Q$).
 
 La correttezza di un proof system si dimostra per **induzione sulla lunghezza delle dimostrazioni** (ovvero sul numero di passi/formule derivati a partire dalle premesse in $\Gamma$).
 
 ### Esempio di dimostrazione formale completa
 
-Vogliamo dimostrare la legge del complemento $P \lor (\neg P \land Q) \Leftrightarrow P \lor Q$ esplicitando ogni singolo passo secondo le regole di $\mathcal{S}_\Leftrightarrow$:
+Vogliamo dimostrare la legge del complemento $P \lor (\neg P \land Q) \Leftrightarrow P \lor Q$ esplicitando ogni singolo passo secondo le regole di $\mathcal{S}_{\Leftrightarrow}$:
 
 1. $P \lor (\neg P \land Q) \Leftrightarrow (P \lor \neg P) \land (P \lor Q)$ — *([PDS], distributivita')*
 2. $(P \lor \neg P) \land (P \lor Q) \Leftrightarrow T \land (P \lor Q)$ — *([PDS], terzo escluso)*
