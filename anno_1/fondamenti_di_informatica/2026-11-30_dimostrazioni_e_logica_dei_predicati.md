@@ -148,9 +148,9 @@ $$\begin{aligned}
 Quando si formalizzano frasi in linguaggio naturale restringendo il campo a un sottoinsieme del dominio, e' fondamentale abbinare correttamente il quantificatore al connettivo logico:
 
 * **Il quantificatore universale ($\forall$) usa l'implicazione ($\Rightarrow$):**
-  > *"Tutti i numeri naturali dispari sono maggiori di zero"*  $\longrightarrow \forall x . (dispari(x) \Rightarrow x > 0)$  
-  *(Se usassimo $\land$, staremmo affermando falsamente che tutti i numeri naturali sono dispari).*
+  > *"Tutti i numeri naturali dispari sono maggiori di zero"*  $\longrightarrow \forall x.(dispari(x) \Rightarrow x > 0)$  
+  > **Nota:** Se usassimo $\land$, staremmo affermando falsamente che tutti i numeri naturali sono dispari).*
 
 * **Il quantificatore esistenziale ($\exists$) usa la congiunzione ($\land$):**
-  > *"Esiste un numero naturale dispari che e' minore o uguale a zero"* $\longrightarrow \exists x . (dispari(x) \land x \le 0)$
-  *(Nota: questa formula e' falsa su $\mathbb{N}$, come deve essere. Se usassimo erroneamente l'implicazione $\exists x . (dispari(x) \Rightarrow x \le 0)$, la formula diventerebbe vera scegliendo un numero pari come $x=2$, poiche' l'antecedente $dispari(2)$ sarebbe falso e renderebbe vera l'implicazione!)*
+  > *"Esiste un numero naturale dispari che e' minore o uguale a zero"* $\longrightarrow \exists x.(dispari(x) \land x \le 0)$  
+  > **Nota:** questa formula e' falsa su $\mathbb{N}$, come deve essere. Se usassimo erroneamente l'implicazione $\exists x . (dispari(x) \Rightarrow x \le 0)$, la formula diventerebbe vera scegliendo un numero pari come $x=2$, poiche' l'antecedente $dispari(2)$ sarebbe falso e renderebbe vera l'implicazione!)*
